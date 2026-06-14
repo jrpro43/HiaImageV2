@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hia Image AI | Create & Edit Images</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://i.postimg.cc/T2m09dqJ/file-000000009fbc71f495a144d35c195089.png">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo" onclick="navigateTo('home')">
+                    <img src="https://i.postimg.cc/T2m09dqJ/file-000000009fbc71f495a144d35c195089.png" alt="Hia AI Logo" class="logo-img">
+                    <div class="logo-text">
+                        <span class="logo-name">Hia Image AI</span>
+                        <span class="logo-tagline">Create & Edit</span>
+                    </div>
+                </a>
+
+                <nav class="nav" id="mainNav">
+                    <a href="#" class="nav-link active" data-page="home" onclick="navigateTo('home')">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" class="nav-link" data-page="creator" onclick="navigateTo('creator')">
+                        <i class="fas fa-wand-magic-sparkles"></i> Creator
+                    </a>
+                    <a href="#" class="nav-link" data-page="editor" onclick="navigateTo('editor')">
+                        <i class="fas fa-paint-brush"></i> Editor
+                    </a>
+                </nav>
+
+                <button class="btn-mobile-menu" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+        <!-- HOME -->
+        <section class="page active" id="homePage">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        AI Powered by OpenAI & Qwen
+                    </div>
+                    <h1 class="hero-title">
+                        Create <span class="text-gradient">Amazing Images</span> With AI
+                    </h1>
+                    <p class="hero-desc">
+                        Turn your imagination into reality. Generate stunning images from text 
+                        or edit existing photos with the power of AI technology.
+                    </p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary btn-lg" onclick="navigateTo('creator')">
+                            <i class="fas fa-wand-magic-sparkles"></i> Start Creating
+                        </button>
+                        <button class="btn btn-outline btn-lg" onclick="navigateTo('editor')">
+                            <i class="fas fa-paint-brush"></i> Edit Images
+                        </button>
+                    </div>
+                    <div class="features">
+                        <div class="feature-card">
+                            <span class="feature-icon">🎨</span>
+                            <h3>Text to Image</h3>
+                            <p>Describe and create</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="feature-icon">✨</span>
+                            <h3>Image Editing</h3>
+                            <p>Upload and transform</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="feature-icon">🚀</span>
+                            <h3>Dual AI</h3>
+                            <p>OpenAI + Qwen</p>
+                        </div>
+                        <div class="feature-card">
+                            <span class="feature-icon">⚡</span>
+                            <h3>Fast</h3>
+                            <p>Quick results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREATOR -->
+        <section class="page" id="creatorPage">
+            <div class="container">
+                <div class="page-header">
+                    <h2><i class="fas fa-wand-magic-sparkles"></i> Image Creator</h2>
+                    <p>Describe your vision and AI will bring it to life</p>
+                </div>
+                <div class="two-col">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>AI Provider</label>
+                            <div class="provider-tabs" id="creatorProviders">
+                                <button class="provider-tab active" onclick="selectCreatorProvider('openai', this)">🤖 OpenAI</button>
+                                <button class="provider-tab" onclick="selectCreatorProvider('qwen', this)">🌐 Qwen AI</button>
+                                <button class="provider-tab" onclick="selectCreatorProvider('both', this)">⚡ Both</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Describe Your Image</label>
+                            <textarea id="creatorPrompt" class="textarea" rows="5" placeholder="Example: A beautiful sunset over mountains with a crystal lake, digital art style, 8K..."></textarea>
+                            <div class="chips">
+                                <button class="chip" onclick="fillPrompt('creatorPrompt', 'A photorealistic image of a cozy cabin in snowy mountains at night, warm lights, aurora sky')">🏔️ Cabin</button>
+                                <button class="chip" onclick="fillPrompt('creatorPrompt', 'A futuristic cyberpunk city at night with neon lights, flying cars, rain, skyscrapers')">🌃 Cyberpunk</button>
+                                <button class="chip" onclick="fillPrompt('creatorPrompt', 'A watercolor painting of cherry blossoms, soft pink petals, Japanese garden')">🌸 Blossom</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Image Size</label>
+                            <select id="imageSize" class="select">
+                                <option value="1024x1024">Square 1024x1024</option>
+                                <option value="1792x1024">Landscape 1792x1024</option>
+                                <option value="1024x1792">Portrait 1024x1792</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-generate" id="generateBtn" onclick="generateImage()">
+                            🎨 Generate Image
+                        </button>
+                        <div class="error" id="creatorError"></div>
+                    </div>
+                    <div class="card results-card" id="creatorResults" style="display:none;">
+                        <h3>Results</h3>
+                        <div id="creatorResultsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDITOR -->
+        <section class="page" id="editorPage">
+            <div class="container">
+                <div class="page-header">
+                    <h2><i class="fas fa-paint-brush"></i> Image Editor</h2>
+                    <p>Upload an image and edit it with AI</p>
+                </div>
+                <div class="two-col">
+                    <div class="card">
+                        <div class="form-group">
+                            <label>AI Provider</label>
+                            <div class="provider-tabs" id="editorProviders">
+                                <button class="provider-tab active" onclick="selectEditorProvider('openai', this)">🤖 OpenAI</button>
+                                <button class="provider-tab" onclick="selectEditorProvider('qwen', this)">🌐 Qwen AI</button>
+                                <button class="provider-tab" onclick="selectEditorProvider('both', this)">⚡ Both</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Image</label>
+                            <div class="upload-box" id="uploadBox" onclick="document.getElementById('fileInput').click()">
+                                <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(event)">
+                                <div id="uploadPlaceholder">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Click to upload</p>
+                                    <span>JPG, PNG, WebP (Max 10MB)</span>
+                                </div>
+                                <div id="uploadPreview" style="display:none;">
+                                    <img id="previewImg" src="">
+                                    <button class="remove-img" onclick="event.stopPropagation();removeFile()"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Edit Instructions</label>
+                            <textarea id="editorPrompt" class="textarea" rows="4" placeholder="Example: Add a rainbow, make it winter, change to oil painting style..."></textarea>
+                        </div>
+                        <button class="btn btn-edit" id="editBtn" onclick="editImage()">
+                            ✨ Edit Image
+                        </button>
+                        <div class="error" id="editorError"></div>
+                    </div>
+                    <div class="card results-card" id="editorResults" style="display:none;">
+                        <h3>Results</h3>
+                        <div id="editorResultsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2024 Hia Image AI. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
